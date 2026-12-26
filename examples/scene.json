@@ -1,0 +1,31 @@
+{
+  "title": "A Lantern in the Rain",
+  "fps": 24,
+  "assets": ["traveler", "lantern", "alley"],
+  "shots": [
+    {
+      "id": "S001",
+      "seconds": 3.5,
+      "description": "A quiet alley; a traveler enters carrying a small lantern.",
+      "framing": "Wide establishing shot",
+      "camera": "Locked-off",
+      "lens_mm": 35,
+      "lighting": "Cool ambient light and warm lantern glow",
+      "beat": "Establish geography and atmosphere",
+      "assets": ["traveler", "lantern", "alley"],
+      "continuity": "Lantern held in left hand"
+    },
+    {
+      "id": "S002",
+      "seconds": 2,
+      "description": "The traveler raises the lantern and notices a reflected light.",
+      "framing": "Medium close-up",
+      "camera": "Slow push-in",
+      "lens_mm": 70,
+      "lighting": "Warm key light, cool rim",
+      "beat": "Reveal the traveler's curiosity",
+      "assets": ["traveler", "lantern"],
+      "continuity": "Keep lantern in left hand and retain the established lighting direction"
+    }
+  ]
+}

@@ -1,52 +1,71 @@
 # Open Animation Assistant
 
-A local-first, open-source production assistant for independent animation and small creative teams.
+A local-first, open-source production toolkit for independent **video game development and animated filmmaking**.
 
-The initial release helps turn a scene brief into a structured shot plan, continuity checklist, production checklist and Blender timeline setup. It is not an animation or video generation model. Its purpose is to make the work surrounding animation easier to organize and iterate.
+A small creative team often needs both real-time gameplay animation and authored cinematic storytelling. The project aims to make these workflows interoperable: plan character and prop requirements once, organize gameplay animation clips and cinematic shots, and reuse production metadata without exposing private creative projects.
+
+The current prototype organizes animation production, generates local AI review briefs, validates timing, and exports portable planning artifacts. It is not an animation generation model or a game engine.
+
+## Two connected workflows
+
+| Animated filmmaking and game cinematics | Interactive game animation |
+| --- | --- |
+| Storyboard and shot planning | Gameplay clip and state planning |
+| Shot duration and continuous frame ranges | Loop flags and clip-local frame ranges |
+| Camera, lighting and continuity notes | Root-motion intent and timed events |
+| Blender preview timeline/camera script | Validated clip transitions and blend timing |
+| Production checklist and AI review brief | Engine-neutral JSON manifest and review checklist |
+
+Shared foundations include original asset identifiers, clear timing conventions, human review and local-first project data.
 
 ## Quick start
 
 Requires Python 3.10+; no additional packages or API keys needed.
 
 ```sh
-python assistant.py plan examples/scene.json --out output
+# Film scenes and video game cutscenes
+python assistant.py plan examples/scene.json --out output/cinematics
+
+# Real-time gameplay animation planning
+python game_animation.py plan examples/gameplay.json --out output/gameplay
+
 python -m unittest discover -s tests -v
 ```
 
-Outputs:
+### Cinematic outputs
 
-- `shot-list.csv`: shots in sequence with frame ranges and camera notes.
-- `production-plan.md`: storyboard notes, asset requirements, lighting and continuity checks.
-- `assistant-brief.md`: a review prompt for an AI assistant of your choice; review it before sharing externally.
-- `setup_blender.py`: a Blender script that creates timeline markers and shot cameras in the current scene, without changing existing objects. Review changes or use a new scene first.
+- `shot-list.csv`: sequential shots, inclusive timeline frame ranges and camera notes.
+- `production-plan.md`: storyboarding, assets, lighting, continuity and review checks.
+- `assistant-brief.md`: prompt for a creator-chosen AI assistant; inspect before sharing.
+- `setup_blender.py`: generates timeline markers and preview shot cameras in a Blender scene. Use a new scene and review its settings before running.
 
-To use Blender: open a new project, switch to the Scripting workspace, open the generated `setup_blender.py`, and choose Run Script. Blender is optional; the planner itself is tested without Blender.
+To use the script, open a new Blender project and run it in the Scripting workspace. Blender is optional; its runtime has not yet been tested in this prototype.
 
-## Design principles
+### Gameplay outputs
 
-- **Original work first:** support original stylized animation and hybrid 2D/3D production without recreating third-party characters, films or assets.
-- **Creator-controlled data:** projects, prompts and source assets stay local unless a creator explicitly chooses to share them.
-- **Portable planning:** readable JSON, Markdown, CSV and a Blender script, rather than a proprietary file format.
-- **Small-team friendly:** a practical starting point for independent creators.
+- `game-animation-manifest.json`: engine-neutral clip metadata, loop flags, root-motion intent, clip-relative events and state-transition metadata.
+- `game-production-plan.md`: gameplay animation review tasks for loops, rigs, contact timing, transitions and engine testing.
+- `game-assistant-brief.md`: local AI review prompt for the gameplay plan.
 
-## What works now
+The manifest is a planning and handoff format. It does not generate animations, automatically build an animation state machine, or import itself into a game engine.
 
-- Scene and shot validation; duration-to-frame conversion.
-- A sequential shot list with camera metadata and optional beats.
-- Reusable asset identifiers, continuity review, and production task generation.
-- AI review brief generation without automatic API calls.
-- Blender timeline/camera setup script generation.
+## Project principles
 
-## Development roadmap
+- Original game and film assets; no recreations of third-party creative works.
+- Creator-controlled data: no network requests or silent project uploads.
+- Portable JSON, CSV, Markdown and Blender script outputs.
+- A single modular toolkit for independent creators working across interactive and linear media.
 
-See [the roadmap](docs/ROADMAP.md) for proposed features including storyboard previews, rig and pose assist, character and shot consistency, stylized rendering support, and opt-in model integrations. These are plans, not shipped features.
+## Roadmap
 
-See [input format](docs/SCENE_FORMAT.md), [privacy](docs/PRIVACY.md), and [contribution guidelines](CONTRIBUTING.md).
+See [the development roadmap](docs/ROADMAP.md) for planned features, including rig and pose-assistance adapters, game engine interchange, facial animation, storyboard previews, character consistency and original stylized 2D/3D rendering workflows.
+
+For input details, see [cinematic scene format](docs/SCENE_FORMAT.md) and [game animation format](docs/GAME_ANIMATION_FORMAT.md). See [privacy](docs/PRIVACY.md) and [contribution guidelines](CONTRIBUTING.md).
 
 ## Project status
 
-Early, experimental prototype. No adoption metrics, production deployment, or affiliation with any animation studio or AI provider are claimed. Feedback, bug reports and contributions are welcome.
+Early experimental prototype. No established adoption metrics, production deployments, or studio or AI-provider affiliation are claimed. Feedback, reproducible bug reports and contributions are welcome.
 
 ## License
 
-Source code and documentation are provided under the [MIT License](LICENSE). Private projects, imported assets and third-party dependencies are not relicensed by this repository.
+Software and documentation are provided under the [MIT License](LICENSE). Private projects, imported assets and third-party dependencies are not relicensed by this repository.
